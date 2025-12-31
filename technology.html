@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab54 | Intelligence & Compliance</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- PAGE SPECIFIC STYLES (DASHBOARD LOOK) --- */
+      body {
+        overflow-y: auto; /* Allow scroll on this page */
+      }
+
+      .split-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 100vh;
+        padding-top: 80px; /* Space for Nav */
+        max-width: 1400px;
+        margin: 0 auto;
+        padding-bottom: 100px;
+      }
+
+      /* LEFT SIDE: The Narrative */
+      .content-panel {
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        z-index: 10;
+      }
+
+      .section-tag {
+        color: var(--alert-orange);
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .section-tag::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        background: var(--alert-orange);
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--alert-orange);
+      }
+
+      h2 {
+        font-size: 3.5rem;
+        line-height: 1.1;
+        margin-bottom: 30px;
+      }
+
+      p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        opacity: 0.7;
+        margin-bottom: 40px;
+        max-width: 500px;
+      }
+
+      /* RIGHT SIDE: The Dashboard Simulation */
+      .interface-panel {
+        position: relative;
+        padding: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* The Glass Card */
+      .dashboard-card {
+        width: 100%;
+        max-width: 550px;
+        background: rgba(10, 10, 10, 0.7);
+        backdrop-filter: blur(20px); /* The Frosted Glass Effect */
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 0 60px rgba(0, 240, 255, 0.05);
+        transform: perspective(1000px) rotateY(-5deg); /* Slight 3D tilt */
+        transition: transform 0.5s ease;
+      }
+
+      .dashboard-card:hover {
+        transform: perspective(1000px) rotateY(0deg); /* Flatten on hover */
+        border-color: var(--bio-blue);
+      }
+
+      .dash-header {
+        background: rgba(0, 240, 255, 0.05);
+        padding: 15px 25px;
+        border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .status-indicator {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.7rem;
+        color: var(--bio-blue);
+        letter-spacing: 1px;
+      }
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--bio-blue);
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--bio-blue);
+        animation: pulse 2s infinite;
+      }
+
+      .dash-body {
+        padding: 30px;
+      }
+
+      .data-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 25px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding-bottom: 10px;
+      }
+
+      .label {
+        font-size: 0.75rem;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .value {
+        font-family: "Courier New", Courier, monospace; /* Tech Font */
+        font-size: 1rem;
+        color: var(--sterile-white);
+        font-weight: 700;
+      }
+
+      .value.highlight {
+        color: var(--bio-blue);
+        text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+      }
+
+      /* The Graph Animation */
+      .graph-container {
+        height: 80px;
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        margin-top: 30px;
+        border-bottom: 1px solid #333;
+        border-left: 1px solid #333;
+        padding: 5px;
+        position: relative;
+      }
+
+      /* Scanline moving across graph */
+      .scanline {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(0, 240, 255, 0.1) 50%,
+          transparent 100%
+        );
+        animation: scan 3s linear infinite;
+        pointer-events: none;
+      }
+
+      .bar {
+        flex: 1;
+        background: var(--bio-blue);
+        opacity: 0.3;
+        transition: height 0.5s ease;
+        border-top: 2px solid var(--bio-blue); /* Glowing Tip */
+      }
+
+      /* Contact Form inside the Interface */
+      .form-container {
+        margin-top: 60px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 40px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #333;
+        padding: 15px 0;
+        color: white;
+        font-family: "Satoshi", sans-serif;
+        margin-bottom: 25px;
+        transition: border-color 0.3s;
+        font-size: 1rem;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-bottom-color: var(--bio-blue);
+      }
+
+      select {
+        color: #aaa; /* Placeholder color */
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes scan {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .split-layout {
+          grid-template-columns: 1fr;
+          padding-top: 100px;
+        }
+        .interface-panel {
+          padding: 20px;
+          order: -1; /* Show dashboard first on mobile? Or second? */
+        }
+        .content-panel {
+          padding: 40px 20px;
+        }
+        h2 {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="neural-canvas"></canvas>
+
+    <nav>
+      <a
+        href="index.html"
+        class="logo transition-link"
+        style="text-decoration: none; color: white"
+      >
+        LAB54<span class="dot">.</span>
+      </a>
+      <div class="menu">
+        <a href="manifesto.html" class="transition-link">Manifesto</a>
+        <a href="partners.html" class="transition-link">Partners</a>
+        <a href="infrastructure.html" class="transition-link">Infrastructure</a>
+        <a href="technology.html" class="transition-link">Intelligence</a>
+        <a href="governance.html" class="transition-link">Governance</a>
+
+        <a href="#" class="cta-btn">Access System</a>
+      </div>
+    </nav>
+
+    <div class="split-layout">
+      <div class="content-panel">
+        <div class="section-tag">Digital Evidence</div>
+        <h2>
+          Technology is not our product. <br />It is our
+          <span style="color: var(--bio-blue)">Proof</span>.
+        </h2>
+        <p>
+          Generic logistics companies offer "tracking." Lab54 offers
+          forensic-level chain of custody. Our proprietary system captures
+          thermal telemetry, geolocation, and handling shock data every 30
+          seconds.
+        </p>
+        <p>
+          We provide the evidence that manufacturers require to authorize
+          downstream distribution, and hospitals need to trust the injection.
+        </p>
+
+        <div class="form-container">
+          <div class="section-tag">Request Partnership Access</div>
+          <form>
+            <input type="text" placeholder="Organization Name" />
+            <input type="email" placeholder="Official Email" />
+            <select>
+              <option value="" disabled selected>
+                Select Organization Type
+              </option>
+              <option>Manufacturer (Pharma/Device)</option>
+              <option>Hospital / Provider</option>
+              <option>Investor / Institutional</option>
+            </select>
+            <a
+              href="#"
+              class="primary-btn"
+              style="margin-top: 20px; text-align: center"
+            >
+              Initiate Protocol
+            </a>
+          </form>
+        </div>
+      </div>
+
+      <div class="interface-panel">
+        <div class="dashboard-card">
+          <div class="dash-header">
+            <span class="label">LIVE TELEMETRY // ASSET #L54-X99</span>
+            <div class="status-indicator">
+              SECURE LINK
+              <div class="status-dot"></div>
+            </div>
+          </div>
+
+          <div class="dash-body">
+            <div class="data-row">
+              <span class="label">Contents</span>
+              <span class="value">mRNA Vaccine [Pfizer-BioNTech]</span>
+            </div>
+            <div class="data-row">
+              <span class="label">Current Location</span>
+              <span class="value">LAGOS HUB > ZONE B [Cold Storage]</span>
+            </div>
+            <div class="data-row">
+              <span class="label">Internal Temp</span>
+              <span class="value highlight" id="live-temp">-70.40°C</span>
+            </div>
+            <div class="data-row">
+              <span class="label">Time to Expiry</span>
+              <span class="value">148 Days : 04 Hrs : 12 Min</span>
+            </div>
+
+            <div class="graph-container" id="temp-graph">
+              <div class="scanline"></div>
+            </div>
+            <span
+              class="label"
+              style="display: block; margin-top: 10px; text-align: right"
+              >Real-time Thermal Deviation Log</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>LAB54.</h2>
+          <p>
+            The controlled integrity layer for African healthcare. Bridging the
+            gap between global manufacturing and clinical application.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sitemap</h4>
+          <a href="index.html">Manifesto</a>
+          <a href="partners.html">Partners</a>
+          <a href="infrastructure.html">Infrastructure</a>
+          <a href="technology.html">Intelligence</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Governance</h4>
+          <a href="governance.html">Privacy Protocol</a>
+          <a href="governance.html">Terms of Service</a>
+          <a href="governance.html">Compliance (GDP)</a>
+          <a href="governance.html">Investor Relations</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <a href="#" style="cursor: default; color: #666">
+            Lagos, Nigeria<br />
+            Zone 4, Tech Corridor
+          </a>
+          <a href="mailto:secure@lab54.com">secure@lab54.com</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="legal-text">
+          &copy; 2025 Lab54 Infrastructure Ltd. All Rights Reserved.
+        </div>
+        <div class="status-indicator-small">
+          SYSTEM STATUS: ONLINE
+          <div class="status-dot-static"></div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // --- DASHBOARD SIMULATION JS (Specific to this page) ---
+
+      // 1. Temperature Fluctuation Logic
+      const tempDisplay = document.getElementById("live-temp");
+
+      setInterval(() => {
+        // Fluctuate micro-degrees to look like a sensitive sensor
+        // Base -70, plus random decimal between .30 and .50
+        const randomDecimal = (Math.random() * (0.5 - 0.3) + 0.3).toFixed(2);
+        tempDisplay.innerText = `-70.${randomDecimal}°C`;
+
+        // Randomly "Glitch" text color to white then back to blue to show data refresh
+        tempDisplay.style.color = "#fff";
+        setTimeout(() => (tempDisplay.style.color = "var(--bio-blue)"), 100);
+      }, 1200);
+
+      // 2. Graph Animation Logic
+      const graphContainer = document.getElementById("temp-graph");
+      const barCount = 40; // Number of bars in the graph
+
+      // Create initial bars
+      for (let i = 0; i < barCount; i++) {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = "40%"; // Default start height
+        graphContainer.appendChild(bar);
+      }
+
+      // Animate the bars
+      setInterval(() => {
+        const bars = document.querySelectorAll(".bar");
+        bars.forEach((bar) => {
+          // Keep height stable between 30% and 60% (Showing stability with minor noise)
+          const h = 30 + Math.random() * 30;
+          bar.style.height = `${h}%`;
+
+          // Rare "Spike" (Simulates a shock or door opening event being corrected)
+          if (Math.random() > 0.99) {
+            bar.style.height = "90%";
+            bar.style.backgroundColor = "var(--alert-orange)";
+            // Reset color quickly
+            setTimeout(() => {
+              bar.style.backgroundColor = "var(--bio-blue)";
+            }, 300);
+          }
+        });
+      }, 600);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,721 @@
+/* --- RESET & VARIABLES --- */
+:root {
+  --deep-black: #050505;
+  --panel-grey: #121212;
+  --bio-blue: #00f0ff;
+  --sterile-white: #ffffff;
+  --alert-orange: #ff4d00;
+  --glass: rgba(255, 255, 255, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* cursor: none; Custom cursor */
+}
+
+body {
+  background-color: var(--deep-black);
+  color: var(--sterile-white);
+  font-family: "Satoshi", sans-serif;
+  overflow-x: hidden;
+  height: 100vh;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+
+body.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+.logo {
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -1px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--sterile-white);
+}
+
+.logo:hover .dot {
+  text-shadow: 0 0 10px var(--bio-blue); /* Subtle glow on hover */
+}
+
+/* --- LOADER --- */
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--deep-black);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.loader-text {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+
+.progress-bar {
+  width: 200px;
+  height: 2px;
+  background: #333;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  background: var(--bio-blue);
+  animation: load 2s ease-in-out forwards;
+}
+
+@keyframes load {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.loader.hidden {
+  transform: translateY(-100%);
+}
+
+/* --- BACKGROUND CANVAS --- */
+#neural-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.4;
+}
+
+/* --- CUSTOM CURSOR --- */
+.cursor {
+  width: 8px;
+  height: 8px;
+  background: var(--bio-blue);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  mix-blend-mode: difference;
+  transition: transform 0.1s;
+}
+
+.cursor-follower {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  transition: transform 0.15s ease-out;
+}
+
+/* --- NAVIGATION --- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 60px;
+  position: fixed;
+  width: 100%;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -1px;
+}
+
+.dot {
+  color: var(--bio-blue);
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--sterile-white);
+  margin-left: 40px;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.menu a:hover {
+  opacity: 1;
+}
+
+.cta-btn {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 20px;
+  border-radius: 50px;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 60px;
+  position: relative;
+  z-index: 5;
+  pointer-events: auto; /* CRITICAL FIX */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+.label-badge {
+  border: 1px solid var(--bio-blue);
+  color: var(--bio-blue);
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  background: rgba(0, 240, 255, 0.05);
+}
+
+h1 {
+  font-size: 5rem;
+  line-height: 1.1;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.highlight {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--sterile-white);
+  opacity: 0.8;
+}
+
+.highlight-alert {
+  color: var(--alert-orange);
+}
+
+.sub-text {
+  max-width: 500px;
+  line-height: 1.6;
+  opacity: 0.7;
+  margin-bottom: 50px;
+  font-size: 1.1rem;
+}
+
+/* --- BUTTON FIX --- */
+.primary-btn {
+  display: inline-block; /* REQUIRED FOR <a> TAGS */
+  text-decoration: none; /* REMOVES UNDERLINE */
+  background: var(--sterile-white);
+  color: var(--deep-black);
+  border: none;
+  padding: 18px 40px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s;
+  position: relative;
+  z-index: 20; /* KEEPS IT ON TOP */
+  pointer-events: auto;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* --- SCROLL INDICATOR --- */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.scroll-indicator span {
+  writing-mode: vertical-rl;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  opacity: 0.5;
+}
+
+.line {
+  width: 1px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--bio-blue);
+  animation: scrollLine 2s infinite;
+}
+
+/* --- SECTION 2: THE CRISIS (Why We Exist) --- */
+.crisis-section {
+  min-height: 100vh;
+  padding: 100px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.crisis-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 60px;
+}
+
+.stat-card {
+  border-left: 2px solid #333;
+  padding-left: 30px;
+  transition: border-color 0.5s;
+}
+
+.stat-card:hover {
+  border-left-color: var(--alert-orange);
+}
+
+.stat-number {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--alert-orange);
+  line-height: 1;
+  margin-bottom: 10px;
+  font-family: "Satoshi", sans-serif;
+}
+
+.stat-desc {
+  font-size: 1.1rem;
+  color: #888;
+  line-height: 1.6;
+}
+
+/* --- SECTION 3: THE ARCHITECTURE (What We Building) --- */
+.architecture-section {
+  min-height: 100vh;
+  padding: 100px 60px;
+  background: linear-gradient(to bottom, #050505, #0a0a0a);
+}
+
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 80px;
+}
+
+.arch-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 40px;
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+.arch-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--bio-blue);
+  transform: translateY(-10px);
+}
+
+.arch-icon {
+  font-size: 2rem;
+  color: var(--bio-blue);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.arch-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+.arch-card p {
+  color: #888;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* --- SECTION 4: ANTICIPATION (The Horizon) --- */
+.horizon-section {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  background: radial-gradient(circle at center, #111 0%, #050505 70%);
+}
+
+.loading-bar-container {
+  width: 300px;
+  height: 2px;
+  background: #333;
+  margin: 40px auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  background: var(--bio-blue);
+  animation: loadingScan 2s infinite ease-in-out;
+}
+
+@keyframes loadingScan {
+  0% {
+    left: -50%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.status-badge {
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--bio-blue);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+/* SCROLL REVEAL ANIMATION CLASSES */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease-out;
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .crisis-stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-number {
+    font-size: 3rem;
+  }
+}
+/* --- GLOBAL FOOTER --- */
+footer {
+  border-top: 1px solid #222;
+  padding: 80px 60px 40px 60px;
+  background: #050505;
+  position: relative;
+  z-index: 10;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.footer-brand h2 {
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+.footer-brand p {
+  color: #666;
+  font-size: 0.9rem;
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  color: var(--bio-blue);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.footer-col a {
+  display: block;
+  color: #888;
+  text-decoration: none;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  border-top: 1px solid #111;
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.legal-text {
+  color: #444;
+  font-size: 0.8rem;
+}
+
+.status-indicator-small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #444;
+}
+
+.status-dot-static {
+  width: 6px;
+  height: 6px;
+  background: var(--bio-blue);
+  border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 3rem;
+  }
+  nav {
+    padding: 20px;
+  }
+  .hero {
+    padding: 0 20px;
+  }
+  .menu {
+    display: none;
+  }
+}
+
+/* =========================================
+   GLOBAL MOBILE RESPONSIVENESS PATCH
+   Add this to the very bottom of style.css
+   ========================================= */
+
+@media (max-width: 900px) {
+  /* --- 1. GLOBAL TYPOGRAPHY FIXES --- */
+  h1 {
+    font-size: 2.8rem !important;
+  }
+  h2 {
+    font-size: 2.2rem !important;
+  }
+  .lead-text {
+    font-size: 1rem !important;
+    margin-bottom: 40px !important;
+  }
+
+  body {
+    overflow-x: hidden; /* Prevents side-scrolling glitches */
+  }
+
+  /* --- 2. NAVIGATION (STACKED & SCROLLABLE) --- */
+  nav {
+    padding: 20px !important;
+    flex-direction: column;
+    align-items: flex-start;
+    background: rgba(5, 5, 5, 0.95); /* darker bg to read easier */
+  }
+
+  .logo {
+    margin-bottom: 20px;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    position: relative;
+    right: auto;
+    top: auto;
+  }
+
+  .menu a {
+    margin-left: 0 !important;
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 1rem !important;
+  }
+
+  .cta-btn {
+    text-align: center;
+    margin-top: 10px;
+    border: 1px solid var(--bio-blue) !important;
+    color: var(--bio-blue) !important;
+  }
+
+  /* --- 3. HOMEPAGE MOBILE --- */
+  .hero {
+    padding: 0 20px !important;
+  }
+
+  .crisis-section,
+  .architecture-section,
+  .horizon-section {
+    padding: 60px 20px !important;
+  }
+
+  .crisis-stat-grid {
+    grid-template-columns: 1fr !important; /* Stack stats */
+    gap: 40px !important;
+  }
+
+  /* --- 4. PARTNERS PAGE MOBILE (NO HOVER) --- */
+  /* Force panels to stack and be fully visible without hover */
+  .split-container {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+
+  .panel {
+    padding: 60px 20px !important;
+    border-right: none !important;
+    border-bottom: 1px solid #222;
+    flex: none !important; /* Disable flex growing */
+    height: auto !important;
+  }
+
+  .panel-content {
+    opacity: 1 !important; /* Force content visible */
+    transform: translateY(0) !important;
+  }
+
+  .connector-line {
+    display: none !important; /* Hide the floating circle on mobile */
+  }
+
+  /* --- 5. TECHNOLOGY PAGE MOBILE --- */
+  .split-layout {
+    display: block !important; /* Stack vertically */
+    padding-top: 180px !important; /* More space for the stacked nav */
+  }
+
+  .content-panel,
+  .interface-panel {
+    padding: 20px !important;
+    width: 100% !important;
+  }
+
+  .dashboard-card {
+    transform: none !important; /* Remove 3D tilt on mobile */
+    margin-bottom: 60px;
+  }
+
+  /* --- 6. INFRASTRUCTURE PAGE MOBILE --- */
+  .story-section {
+    padding: 0 20px !important;
+    height: auto !important;
+    margin-bottom: 100px;
+    justify-content: center !important; /* Center text */
+    text-align: left !important;
+  }
+
+  .story-card {
+    max-width: 100% !important;
+    border-left: 2px solid var(--bio-blue) !important;
+    border-right: none !important;
+  }
+
+  /* --- 7. FOOTER MOBILE --- */
+  footer {
+    padding: 40px 20px !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  /* --- 8. GOVERNANCE MOBILE --- */
+  .gov-container {
+    flex-direction: column !important;
+    padding-top: 180px !important;
+  }
+
+  .gov-sidebar {
+    width: 100% !important;
+    position: relative !important;
+    height: auto !important;
+    padding: 20px !important;
+    border-bottom: 1px solid #333;
+    margin-bottom: 40px;
+    white-space: nowrap;
+    overflow-x: auto; /* Allow scrolling tabs sideways */
+  }
+
+  .gov-content-area {
+    margin-left: 0 !important;
+    padding: 0 20px 60px 20px !important;
+  }
+}

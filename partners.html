@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab54 | Strategic Alliances</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- PARTNERS PAGE STYLES --- */
+      body {
+        overflow-y: auto;
+        background: var(--deep-black);
+      }
+
+      .header-section {
+        padding: 120px 60px 60px 60px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        color: var(--bio-blue);
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        display: inline-block;
+        margin-bottom: 20px;
+        border: 1px solid var(--bio-blue);
+        padding: 5px 15px;
+        border-radius: 20px;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+      }
+
+      .sub-head {
+        color: #888;
+        max-width: 600px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      /* --- THE SPLIT INTERFACE --- */
+      .split-container {
+        display: flex;
+        height: 70vh; /* Reduced slightly to fit CTA below */
+        width: 100%;
+        border-top: 1px solid #222;
+        border-bottom: 1px solid #222;
+        position: relative;
+      }
+
+      .panel {
+        flex: 1;
+        position: relative;
+        transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        overflow: hidden;
+        border-right: 1px solid #222;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 60px;
+        cursor: pointer;
+        background: linear-gradient(
+          180deg,
+          rgba(5, 5, 5, 0) 0%,
+          rgba(5, 5, 5, 1) 100%
+        );
+      }
+
+      .panel:hover {
+        flex: 2;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .panel:hover .panel-content {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .panel-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        opacity: 0.1;
+        background-size: cover;
+        background-position: center;
+        transition: opacity 0.5s;
+        filter: grayscale(100%);
+      }
+
+      .panel:hover .panel-bg {
+        opacity: 0.2;
+      }
+
+      .panel-title {
+        font-size: 2.5rem;
+        color: white;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .panel-subtitle {
+        font-family: "Courier New", monospace;
+        color: var(--bio-blue);
+        font-size: 0.9rem;
+        margin-bottom: 40px;
+        display: block;
+      }
+
+      .panel-content {
+        opacity: 0.5;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+        max-width: 500px;
+      }
+
+      .benefit-list {
+        list-style: none;
+      }
+
+      .benefit-item {
+        border-left: 2px solid #333;
+        padding-left: 20px;
+        margin-bottom: 30px;
+        transition: border-color 0.3s;
+      }
+
+      .panel:hover .benefit-item {
+        border-left-color: var(--bio-blue);
+      }
+
+      .benefit-item h4 {
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+        color: white;
+      }
+
+      .benefit-item p {
+        font-size: 0.95rem;
+        color: #888;
+        line-height: 1.5;
+      }
+
+      .connector-line {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 60px;
+        height: 60px;
+        background: var(--deep-black);
+        border: 1px solid var(--bio-blue);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+      }
+
+      .connector-icon {
+        font-size: 1.5rem;
+        color: var(--bio-blue);
+      }
+
+      /* --- NEW CTA SECTION (INTEGRATION PROTOCOL) --- */
+      .cta-section {
+        padding: 100px 20px;
+        text-align: center;
+        background: linear-gradient(rgba(5, 5, 5, 1), rgba(0, 240, 255, 0.05));
+        border-top: 1px solid #333;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-grid-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.1) 1px,
+          transparent 1px
+        );
+        background-size: 30px 30px;
+        opacity: 0.2;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .cta-content {
+        position: relative;
+        z-index: 5;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .cta-title {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .cta-desc {
+        color: #888;
+        margin-bottom: 40px;
+        font-size: 1.1rem;
+      }
+
+      /* Large Pulse Button */
+      .pulse-btn {
+        display: inline-block;
+        text-decoration: none;
+        background: var(--bio-blue);
+        color: black;
+        font-weight: 700;
+        padding: 20px 50px;
+        border-radius: 4px; /* Slightly squarer for tech feel */
+        font-size: 1.1rem;
+        position: relative;
+        transition: transform 0.3s;
+      }
+
+      .pulse-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+      }
+
+      /* The pulsing ring */
+      .pulse-btn::after {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        border: 1px solid var(--bio-blue);
+        border-radius: 6px;
+        animation: btnPulse 2s infinite;
+      }
+
+      @keyframes btnPulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .split-container {
+          flex-direction: column;
+          height: auto;
+        }
+        .panel {
+          padding: 40px 20px;
+          border-bottom: 1px solid #222;
+        }
+        .panel:hover {
+          flex: 1;
+        }
+        .panel-content {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a
+        href="index.html"
+        class="logo transition-link"
+        style="text-decoration: none; color: white"
+      >
+        LAB54<span class="dot">.</span>
+      </a>
+      <div class="menu">
+        <a href="manifesto.html" class="transition-link">Manifesto</a>
+        <a href="partners.html" class="transition-link">Partners</a>
+        <a href="infrastructure.html" class="transition-link">Infrastructure</a>
+        <a href="technology.html" class="transition-link">Intelligence</a>
+        <a href="governance.html" class="transition-link">Governance</a>
+
+        <a href="#" class="cta-btn">Access System</a>
+      </div>
+    </nav>
+
+    <section class="header-section">
+      <span class="eyebrow">Integrated Value Chain</span>
+      <h1>Synchronized Operations</h1>
+      <p class="sub-head">
+        We do not just vend. We integrate. Select your position in the
+        healthcare ecosystem to understand how Lab54 de-risks your operations.
+      </p>
+    </section>
+
+    <div class="split-container">
+      <div class="connector-line">
+        <span class="connector-icon">&harr;</span>
+      </div>
+
+      <div class="panel">
+        <div
+          class="panel-bg"
+          style="
+            background-image: repeating-linear-gradient(
+              45deg,
+              #111 0px,
+              #111 10px,
+              #000 10px,
+              #000 20px
+            );
+          "
+        ></div>
+        <span class="panel-subtitle">UPSTREAM PARTNERS</span>
+        <h2 class="panel-title">For Manufacturers</h2>
+
+        <div class="panel-content">
+          <p style="margin-bottom: 30px; color: #aaa">
+            Your responsibility shouldn't end at the factory gate. We extend
+            your quality control all the way to the patient.
+          </p>
+          <ul class="benefit-list">
+            <li class="benefit-item">
+              <h4>Brand Reputation Protection</h4>
+              <p>
+                Eliminate the risk of spoiled products reaching patients under
+                your brand name via GDP-compliant handling.
+              </p>
+            </li>
+            <li class="benefit-item">
+              <h4>Market Penetration</h4>
+              <p>
+                Access fragmented African markets without building your own
+                capital-intensive logistics infrastructure.
+              </p>
+            </li>
+            <li class="benefit-item">
+              <h4>Forensic Visibility</h4>
+              <p>
+                Receive data-backed proof of delivery and storage conditions for
+                every batch released.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div
+          class="panel-bg"
+          style="
+            background-image: radial-gradient(#222 1px, transparent 1px);
+            background-size: 20px 20px;
+          "
+        ></div>
+        <span class="panel-subtitle">DOWNSTREAM PARTNERS</span>
+        <h2 class="panel-title">For Providers</h2>
+
+        <div class="panel-content">
+          <p style="margin-bottom: 30px; color: #aaa">
+            Hospitals and Labs don't just buy products; they buy assurance. We
+            allow you to procure with zero doubt.
+          </p>
+          <ul class="benefit-list">
+            <li class="benefit-item">
+              <h4>Zero Counterfeits</h4>
+              <p>
+                Source directly from authorized channels with a chain of custody
+                that is unbreakable and verifiable.
+              </p>
+            </li>
+            <li class="benefit-item">
+              <h4>Inventory Optimization</h4>
+              <p>
+                Reduce wastage via Just-In-Time delivery models, freeing up your
+                capital from dead stock.
+              </p>
+            </li>
+            <li class="benefit-item">
+              <h4>Clinical Confidence</h4>
+              <p>
+                Knowing a vaccine was stored at -70°C means knowing the
+                treatment will actually work.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-section">
+      <div class="cta-grid-bg"></div>
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Integrate?</h2>
+        <p class="cta-desc">
+          We are currently onboarding select partners for the Next Phase of
+          infrastructure deployment. Secure your position in the network.
+        </p>
+        <a href="technology.html" class="pulse-btn transition-link">
+          Initiate Onboarding Protocol
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>LAB54.</h2>
+          <p>
+            The controlled integrity layer for African healthcare. Bridging the
+            gap between global manufacturing and clinical application.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sitemap</h4>
+          <a href="index.html">Manifesto</a>
+          <a href="partners.html">Partners</a>
+          <a href="infrastructure.html">Infrastructure</a>
+          <a href="technology.html">Intelligence</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Governance</h4>
+          <a href="#">Privacy Protocol</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Compliance (GDP)</a>
+          <a href="#">Investor Relations</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <a href="#" style="cursor: default; color: #666">
+            Lagos, Nigeria<br />
+            Zone 4, Tech Corridor
+          </a>
+          <a href="mailto:secure@lab54.com">secure@lab54.com</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="legal-text">
+          &copy; 2025 Lab54 Infrastructure Ltd. All Rights Reserved.
+        </div>
+        <div class="status-indicator-small">
+          SYSTEM STATUS: ONLINE
+          <div class="status-dot-static"></div>
+        </div>
+      </div>
+    </footer>
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>LAB54.</h2>
+          <p>
+            The controlled integrity layer for African healthcare. Bridging the
+            gap between global manufacturing and clinical application.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sitemap</h4>
+          <a href="index.html">Manifesto</a>
+          <a href="partners.html">Partners</a>
+          <a href="infrastructure.html">Infrastructure</a>
+          <a href="technology.html">Intelligence</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Governance</h4>
+          <a href="governance.html">Privacy Protocol</a>
+          <a href="governance.html">Terms of Service</a>
+          <a href="governance.html">Compliance (GDP)</a>
+          <a href="governance.html">Investor Relations</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <a href="#" style="cursor: default; color: #666">
+            Lagos, Nigeria<br />
+            Zone 4, Tech Corridor
+          </a>
+          <a href="mailto:secure@lab54.com">secure@lab54.com</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="legal-text">
+          &copy; 2025 Lab54 Infrastructure Ltd. All Rights Reserved.
+        </div>
+        <div class="status-indicator-small">
+          SYSTEM STATUS: ONLINE
+          <div class="status-dot-static"></div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.body.style.opacity = "1";
+      const links = document.querySelectorAll(".transition-link");
+      links.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const target = link.getAttribute("href");
+          if (!target || target === "#") return;
+          e.preventDefault();
+          document.body.style.opacity = "0";
+          setTimeout(() => (window.location.href = target), 500);
+        });
+      });
+    </script>
+  </body>
+</html>

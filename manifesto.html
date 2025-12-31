@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab54 | The Manifesto</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- MANIFESTO SPECIFIC STYLES --- */
+      body {
+        overflow-y: auto;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 120px 20px;
+        position: relative;
+        z-index: 10;
+      }
+
+      /* TYPOGRAPHY SYSTEM */
+      .eyebrow {
+        color: var(--bio-blue);
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        display: block;
+        border-left: 1px solid var(--bio-blue);
+        padding-left: 15px;
+        opacity: 0;
+        animation: fadeIn 1s ease forwards 0.5s;
+      }
+
+      h1 {
+        font-size: 4rem;
+        line-height: 1.1;
+        margin-bottom: 60px;
+        max-width: 900px;
+      }
+
+      /* THE NEW "ORDERED" ANIMATION */
+      .line-wrapper {
+        display: block;
+        overflow: hidden; /* This masks the text as it slides up */
+      }
+
+      .reveal-line {
+        display: block;
+        transform: translateY(100%);
+        opacity: 0;
+        animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      /* Delays for the "Ordered" feel */
+      .reveal-line.delay-1 {
+        animation-delay: 0.2s;
+      }
+      .reveal-line.delay-2 {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes slideUp {
+        0% {
+          transform: translateY(100%);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      .lead-text {
+        font-size: 1.5rem;
+        line-height: 1.5;
+        color: #aaa;
+        max-width: 700px;
+        margin-bottom: 100px;
+        font-weight: 300;
+        opacity: 0;
+        animation: fadeIn 1s ease forwards 0.8s;
+      }
+
+      /* THE VALUES GRID */
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2px;
+        background: rgba(255, 255, 255, 0.1);
+        margin-bottom: 150px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        opacity: 0;
+        animation: fadeIn 1s ease forwards 1s; /* Load last */
+      }
+
+      .value-card {
+        background: var(--deep-black);
+        padding: 40px;
+        transition: background 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .value-card:hover {
+        background: #0a0a0a;
+      }
+
+      .value-number {
+        font-family: monospace;
+        color: var(--bio-blue);
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+        display: block;
+      }
+
+      .value-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: white;
+      }
+
+      .value-card p {
+        font-size: 1rem;
+        color: #888;
+        line-height: 1.6;
+      }
+
+      .value-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 0%;
+        background: var(--bio-blue);
+        transition: height 0.4s ease;
+      }
+
+      .value-card:hover::before {
+        height: 100%;
+      }
+
+      /* FOUNDER SECTION */
+      .origin-section {
+        display: flex;
+        align-items: flex-start;
+        gap: 60px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 80px;
+        opacity: 0;
+        animation: fadeIn 1s ease forwards 1.2s;
+      }
+
+      .origin-left {
+        flex: 1;
+      }
+      .origin-right {
+        flex: 2;
+      }
+
+      .quote-box {
+        font-size: 2rem;
+        font-style: italic;
+        line-height: 1.4;
+        color: white;
+        border-left: 4px solid var(--alert-orange);
+        padding-left: 30px;
+        margin-bottom: 30px;
+      }
+
+      .signature {
+        font-family: "Courier New", monospace;
+        color: var(--bio-blue);
+        margin-top: 20px;
+        letter-spacing: 1px;
+      }
+
+      /* BACKGROUND GRID */
+      .bg-grid {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -1;
+        transform: perspective(500px) rotateX(20deg) scale(1.5);
+        animation: gridMove 20s linear infinite;
+        opacity: 0.5;
+      }
+
+      @keyframes gridMove {
+        0% {
+          transform: perspective(500px) rotateX(20deg) scale(1.5) translateY(0);
+        }
+        100% {
+          transform: perspective(500px) rotateX(20deg) scale(1.5)
+            translateY(50px);
+        }
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        .origin-section {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+
+    <nav>
+      <a
+        href="index.html"
+        class="logo transition-link"
+        style="text-decoration: none; color: white"
+      >
+        LAB54<span class="dot">.</span>
+      </a>
+      <div class="menu">
+        <a href="manifesto.html" class="transition-link">Manifesto</a>
+        <a href="partners.html" class="transition-link">Partners</a>
+        <a href="infrastructure.html" class="transition-link">Infrastructure</a>
+        <a href="technology.html" class="transition-link">Intelligence</a>
+        <a href="governance.html" class="transition-link">Governance</a>
+
+        <a href="#" class="cta-btn">Access System</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <span class="eyebrow">Identity Protocol</span>
+
+      <h1>
+        <span class="line-wrapper">
+          <span class="reveal-line delay-1">Clinical Discipline.</span>
+        </span>
+        <span class="line-wrapper">
+          <span class="reveal-line delay-2"
+            >Engineering
+            <span style="color: var(--bio-blue)">Scale.</span></span
+          >
+        </span>
+      </h1>
+
+      <p class="lead-text">
+        Lab54 exists to ensure that what medicine promises, the supply chain
+        delivers. We are the controlled integrity layer between global
+        manufacturers and the patient's bedside—combining biological standards
+        with industrial precision.
+      </p>
+
+      <span class="eyebrow" style="animation-delay: 1s"
+        >Operating Principles</span
+      >
+      <div class="values-grid">
+        <div class="value-card">
+          <span class="value-number">01</span>
+          <h3>The Integrity Layer</h3>
+          <p>
+            We sit between production and care. We strengthen the healthcare
+            ecosystem with unshakeable preservation standards and controlled
+            distribution channels.
+          </p>
+        </div>
+        <div class="value-card">
+          <span class="value-number">02</span>
+          <h3>Technology Enforces Protocol</h3>
+          <p>
+            We use advanced digital systems to enforce biological realities. Our
+            algorithms are designed to protect efficacy, ensuring no product
+            leaves its temperature safe zone.
+          </p>
+        </div>
+        <div class="value-card">
+          <span class="value-number">03</span>
+          <h3>Radical Transparency</h3>
+          <p>
+            We believe data is proof. Every temperature fluctuation, every
+            handler interaction, and every timestamp is recorded and visible to
+            our partners.
+          </p>
+        </div>
+        <div class="value-card">
+          <span class="value-number">04</span>
+          <h3>Zero Deviation</h3>
+          <p>
+            In logistics, "close enough" is acceptable. In medicine, "close
+            enough" is a misdiagnosis. We operate with zero tolerance for error.
+          </p>
+        </div>
+      </div>
+
+      <div class="origin-section">
+        <div class="origin-left">
+          <span class="eyebrow">Architectural Vision</span>
+        </div>
+        <div class="origin-right">
+          <div class="quote-box">
+            "We are building the rails upon which the future of African
+            healthcare will run. If the rails are weak, the train cannot move
+            fast."
+          </div>
+          <p style="color: #888; line-height: 1.6">
+            Lab54 is constructing a medical-grade infrastructure layer. We allow
+            global pharmaceutical leaders to enter the market with confidence,
+            and we empower local hospitals to procure with certainty.
+          </p>
+          <div class="signature">
+            // DAVID OBIYENWA<br />
+            FOUNDER & CEO, LAB54
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 100px;
+          text-align: center;
+          opacity: 0;
+          animation: fadeIn 1s ease forwards 1.4s;
+        "
+      >
+        <a href="infrastructure.html" class="primary-btn transition-link"
+          >See How We Execute &rarr;</a
+        >
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>LAB54.</h2>
+          <p>
+            The controlled integrity layer for African healthcare. Bridging the
+            gap between global manufacturing and clinical application.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sitemap</h4>
+          <a href="index.html">Manifesto</a>
+          <a href="partners.html">Partners</a>
+          <a href="infrastructure.html">Infrastructure</a>
+          <a href="technology.html">Intelligence</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Governance</h4>
+          <a href="governance.html">Privacy Protocol</a>
+          <a href="governance.html">Terms of Service</a>
+          <a href="governance.html">Compliance (GDP)</a>
+          <a href="governance.html">Investor Relations</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <a href="#" style="cursor: default; color: #666">
+            Lagos, Nigeria<br />
+            Zone 4, Tech Corridor
+          </a>
+          <a href="mailto:secure@lab54.com">secure@lab54.com</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="legal-text">
+          &copy; 2025 Lab54 Infrastructure Ltd. All Rights Reserved.
+        </div>
+        <div class="status-indicator-small">
+          SYSTEM STATUS: ONLINE
+          <div class="status-dot-static"></div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // --- PAGE TRANSITIONS ONLY ---
+      // (Removed the scattered text scrambler script)
+      document.body.style.opacity = "1";
+      const links = document.querySelectorAll(".transition-link");
+      links.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const target = link.getAttribute("href");
+          if (!target || target === "#") return;
+          e.preventDefault();
+          document.body.style.opacity = "0";
+          setTimeout(() => (window.location.href = target), 500);
+        });
+      });
+    </script>
+  </body>
+</html>

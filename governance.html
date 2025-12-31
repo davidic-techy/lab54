@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab54 | Corporate Governance</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- GOVERNANCE SPECIFIC STYLES --- */
+      body {
+        background: var(--deep-black);
+        overflow-y: auto;
+      }
+
+      .gov-container {
+        display: flex;
+        min-height: 100vh;
+        padding-top: 100px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      /* SIDEBAR (TABS) */
+      .gov-sidebar {
+        width: 300px;
+        padding: 40px;
+        border-right: 1px solid #222;
+        position: fixed;
+        height: 80vh;
+      }
+
+      .gov-header {
+        font-size: 0.8rem;
+        color: var(--bio-blue);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+      }
+
+      .tab-btn {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: none;
+        color: #666;
+        font-family: "Satoshi", sans-serif;
+        font-size: 1rem;
+        padding: 15px 0;
+        border-bottom: 1px solid #111;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .tab-btn:hover {
+        color: white;
+        padding-left: 10px;
+      }
+      .tab-btn.active {
+        color: white;
+        border-bottom: 1px solid var(--bio-blue);
+      }
+
+      /* CONTENT AREA */
+      .gov-content-area {
+        flex: 1;
+        margin-left: 300px;
+        padding: 40px 80px;
+      }
+
+      .content-section {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+      .content-section.active {
+        display: block;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+
+      .doc-id {
+        font-family: monospace;
+        color: #444;
+        font-size: 0.9rem;
+        display: block;
+        margin-bottom: 40px;
+      }
+
+      p {
+        color: #bbb;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        max-width: 700px;
+      }
+
+      h3 {
+        font-size: 1.2rem;
+        color: white;
+        margin-top: 40px;
+        margin-bottom: 15px;
+      }
+
+      ul {
+        color: #bbb;
+        margin-left: 20px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+
+      /* DOWNLOAD BUTTON */
+      .download-box {
+        border: 1px solid #333;
+        padding: 30px;
+        margin-top: 30px;
+        background: rgba(255, 255, 255, 0.02);
+        max-width: 600px;
+      }
+
+      .file-link {
+        color: var(--bio-blue);
+        text-decoration: none;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* --- NEW: BOARD SLOTS STYLING --- */
+      .board-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .board-slot {
+        border: 1px dashed #444; /* Dashed line implies "To be filled" */
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.01);
+        text-align: center;
+        transition: all 0.3s;
+      }
+
+      .board-slot:hover {
+        border-color: var(--bio-blue);
+        background: rgba(0, 240, 255, 0.02);
+      }
+
+      .slot-role {
+        font-size: 1rem;
+        color: white;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .slot-status {
+        font-family: monospace;
+        font-size: 0.8rem;
+        color: var(--alert-orange);
+        background: rgba(255, 77, 0, 0.1);
+        padding: 5px 10px;
+        border-radius: 4px;
+        display: inline-block;
+      }
+
+      .slot-desc {
+        font-size: 0.85rem;
+        color: #666;
+        margin-top: 15px;
+        line-height: 1.4;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Mobile Fixes handled by global CSS, but structure ensures safety */
+      @media (max-width: 900px) {
+        .gov-container {
+          flex-direction: column;
+          padding-top: 150px;
+        }
+        .gov-sidebar {
+          width: 100%;
+          position: relative;
+          height: auto;
+          margin-bottom: 40px;
+          border-right: none;
+        }
+        .gov-content-area {
+          margin-left: 0;
+          padding: 20px;
+        }
+        .tab-btn {
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a
+        href="index.html"
+        class="logo transition-link"
+        style="text-decoration: none; color: white"
+      >
+        LAB54<span class="dot">.</span>
+      </a>
+      <div class="menu">
+        <a href="manifesto.html" class="transition-link">Manifesto</a>
+        <a href="partners.html" class="transition-link">Partners</a>
+        <a href="infrastructure.html" class="transition-link">Infrastructure</a>
+        <a href="technology.html" class="transition-link">Intelligence</a>
+        <a href="governance.html" class="transition-link">Governance</a>
+
+        <a href="#" class="cta-btn">Access System</a>
+      </div>
+    </nav>
+
+    <div class="gov-container">
+      <div class="gov-sidebar">
+        <div class="gov-header">Legal Framework</div>
+        <button class="tab-btn active" onclick="openTab(event, 'privacy')">
+          Privacy Protocol
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'terms')">
+          Terms of Service
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'compliance')">
+          Compliance (GDP)
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'investors')">
+          Investor Relations
+        </button>
+        <button class="tab-btn" onclick="openTab(event, 'board')">
+          Advisory Board
+        </button>
+      </div>
+
+      <div class="gov-content-area">
+        <div id="privacy" class="content-section active">
+          <h1>Data Privacy Protocol</h1>
+          <span class="doc-id">DOC ID: L54-PRIV-2025-V1</span>
+          <p>
+            At Lab54, data integrity is as critical as biological integrity. We
+            collect and process telemetry data strictly for the purpose of
+            supply chain validation.
+          </p>
+          <h3>1. Data Collection</h3>
+          <p>
+            We collect geolocation, thermal readings, and chain-of-custody
+            timestamps. We do not sell this data to third parties.
+          </p>
+          <h3>2. Encryption Standard</h3>
+          <p>
+            All telemetry data is encrypted at rest and in transit using AES-256
+            standards, aligned with global healthcare cybersecurity frameworks.
+          </p>
+        </div>
+
+        <div id="terms" class="content-section">
+          <h1>Terms of Service</h1>
+          <span class="doc-id">DOC ID: L54-TOS-2025-V1</span>
+          <p>
+            Access to the Lab54 Logistics Cloud is strictly for authorized
+            partners. Unauthorized attempts to access the dashboard will be
+            logged and reported.
+          </p>
+          <h3>1. Service Level Agreement (SLA)</h3>
+          <p>
+            Lab54 guarantees 99.9% uptime on our visibility dashboard and
+            adheres to strict delivery windows as defined in individual partner
+            contracts.
+          </p>
+        </div>
+
+        <div id="compliance" class="content-section">
+          <h1>Regulatory Compliance</h1>
+          <span class="doc-id">DOC ID: L54-GDP-WHO</span>
+          <p>
+            Lab54 operates under strict adherence to the World Health
+            Organization (WHO) Good Distribution Practices (GDP) for
+            pharmaceutical products.
+          </p>
+          <h3>Core Standards</h3>
+          <ul>
+            <li>
+              <strong>ISO 9001:2015</strong> - Quality Management Systems
+              (Pending Certification)
+            </li>
+            <li>
+              <strong>WHO Annex 5</strong> - Guide to Good Distribution
+              Practices for Pharmaceutical Products
+            </li>
+            <li>
+              <strong>NAFDAC</strong> - Compliant with Nigerian regulatory
+              storage guidelines.
+            </li>
+          </ul>
+        </div>
+
+        <div id="investors" class="content-section">
+          <h1>Investor Relations</h1>
+          <span class="doc-id">ACCESS LEVEL: PUBLIC</span>
+          <p>
+            Lab54 is capitalizing on a $35B market gap in African pharmaceutical
+            logistics. We are building the rails for the next century of
+            healthcare.
+          </p>
+          <div class="download-box">
+            <h3 style="margin-top: 0">Q1 2026 Prospectus</h3>
+            <p style="font-size: 0.9rem">
+              Executive summary of market opportunity, infrastructure rollout,
+              and projected unit economics.
+            </p>
+            <a href="#" class="file-link">&#8681; DOWNLOAD PDF [RESTRICTED]</a>
+          </div>
+        </div>
+
+        <div id="board" class="content-section">
+          <h1>Advisory Board Structure</h1>
+          <span class="doc-id">STATUS: CONSTITUTION PHASE</span>
+
+          <p>
+            Lab54 is currently vetting industry veterans to guide our strategic
+            governance. We are constructing a board that combines global
+            logistics expertise with deep clinical authority.
+          </p>
+
+          <div class="board-grid">
+            <div class="board-slot">
+              <div class="slot-role">Chair of Clinical Integrity</div>
+              <div class="slot-status">SEAT OPEN</div>
+              <p class="slot-desc">
+                To be filled by a senior leader in Pharmaceutical Quality
+                Assurance (QA) or Medical Governance.
+              </p>
+            </div>
+
+            <div class="board-slot">
+              <div class="slot-role">Chair of Global Operations</div>
+              <div class="slot-status">VETTING CANDIDATES</div>
+              <p class="slot-desc">
+                To be filled by an ex-Director level executive from a major
+                logistics multinational (DHL/Maersk).
+              </p>
+            </div>
+
+            <div class="board-slot">
+              <div class="slot-role">Regulatory Affairs Advisor</div>
+              <div class="slot-status">SEAT OPEN</div>
+              <p class="slot-desc">
+                To be filled by a specialist in Pan-African Healthcare Policy
+                and Cross-Border Compliance.
+              </p>
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-top: 40px;
+              padding: 20px;
+              border: 1px solid #333;
+              display: inline-block;
+            "
+          >
+            <p style="margin: 0; font-size: 0.9rem; color: #666">
+              <em
+                >Are you a qualified industry leader interested in these
+                seats?</em
+              >
+              <br />
+              Contact the Founder's Office:
+              <span style="color: white">governance@lab54.com</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.body.style.opacity = "1";
+
+      function openTab(evt, tabName) {
+        var i, content, tablinks;
+        content = document.getElementsByClassName("content-section");
+        for (i = 0; i < content.length; i++) {
+          content[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+          tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+      }
+
+      const links = document.querySelectorAll(".transition-link");
+      links.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const target = link.getAttribute("href");
+          if (!target || target === "#") return;
+          e.preventDefault();
+          document.body.style.opacity = "0";
+          setTimeout(() => (window.location.href = target), 500);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab54 | Infrastructure</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+      /* Local overrides for this specific page */
+      body {
+        height: 500vh; /* Make page very long to allow deep scrolling */
+        overflow-x: hidden;
+      }
+
+      #canvas-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1; /* Behind the text */
+      }
+
+      .story-section {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start; /* Left align text */
+        padding-left: 10%;
+        pointer-events: none; /* Let clicks pass through to canvas if needed */
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+
+      .story-section.visible {
+        opacity: 1;
+      }
+
+      .story-card {
+        background: rgba(5, 5, 5, 0.85);
+        border-left: 2px solid var(--bio-blue);
+        padding: 40px;
+        max-width: 500px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .story-card h2 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: var(--sterile-white);
+      }
+
+      .story-card p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #ccc;
+      }
+
+      .data-point {
+        color: var(--bio-blue);
+        font-family: monospace;
+        margin-top: 20px;
+        display: block;
+        font-size: 0.9rem;
+      }
+
+      /* Right align alternating sections */
+      .story-section:nth-child(even) {
+        justify-content: flex-end;
+        padding-right: 10%;
+        text-align: right;
+      }
+      .story-section:nth-child(even) .story-card {
+        border-left: none;
+        border-right: 2px solid var(--alert-orange);
+      }
+
+      /* Navigation (Reused) */
+      .nav-fixed {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+        <a href="index.html" class="logo transition-link" style="text-decoration:none; color:white;">
+            LAB54<span class="dot">.</span>
+        </a>
+        <div class="menu">
+            <a href="manifesto.html" class="transition-link">Manifesto</a>
+            <a href="partners.html" class="transition-link">Partners</a>
+            <a href="infrastructure.html" class="transition-link">Infrastructure</a>
+            <a href="technology.html" class="transition-link">Intelligence</a>
+            <a href="governance.html" class="transition-link">Governance</a>
+            
+            <a href="#" class="cta-btn">Access System</a>
+        </div>
+    </nav>s
+
+    <div id="canvas-container"></div>
+
+    <div class="content-layer">
+      <section class="story-section visible">
+        <div class="story-card">
+          <h2>The Vault</h2>
+          <p>
+            Healthcare inventory is a clinical asset, not warehouse stock. We
+            operate controlled medical storage environments aligned with WHO GDP
+            principles.
+          </p>
+          <span class="data-point">> SYSTEM STATUS: SECURE</span>
+        </div>
+      </section>
+
+      <section class="story-section">
+        <div class="story-card">
+          <h2>Cold Chain Continuity</h2>
+          <p>
+            Temperature is not a variable; it is a law. From -80°C to +25°C,
+            every zone is digitally monitored with redundant power backups.
+          </p>
+          <span class="data-point">> TEMP: 2.4°C [OPTIMAL]</span>
+        </div>
+      </section>
+
+      <section class="story-section">
+        <div class="story-card">
+          <h2>Batch-Level Traceability</h2>
+          <p>
+            We do not store "boxes." We track unique identifiers. FIFO
+            (First-In-First-Out) and FEFO (First-Expired-First-Out) are enforced
+            by algorithm.
+          </p>
+          <span class="data-point">> TRACKING ID: #L54-8892-X</span>
+        </div>
+      </section>
+
+      <section class="story-section">
+        <div class="story-card">
+          <h2>Zero-Error Dispatch</h2>
+          <p>
+            The system validates every pick against the digital order manifest.
+            If the batch doesn't match, the bay door will not open.
+          </p>
+          <span class="data-point">> LOCKDOWN PROTOCOL: ACTIVE</span>
+        </div>
+      </section>
+    </div>
+
+    <script src="infrastructure.js"></script>
+  </body>
+</html>
